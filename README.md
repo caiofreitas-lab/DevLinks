@@ -10,7 +10,7 @@
 ![Sem frameworks](https://img.shields.io/badge/sem-frameworks-2DD4BF)
 ![Licença MIT](https://img.shields.io/badge/licen%C3%A7a-MIT-blue)
 
-### [Acessar o projeto](https://caiofelipe04.github.io/DevLinks/)
+### [Acessar o projeto](https://caiofreitas-lab.github.io/DevLinks/)
 
 <img src="docs/demo.gif" alt="Demonstração da troca entre o modo claro e o modo escuro" width="300">
 
@@ -70,7 +70,7 @@ fundo animado e links atualizados. Usa apenas HTML, CSS e JavaScript, sem framew
 Não há dependências para instalar.
 
 ```bash
-git clone https://github.com/caiofelipe04/DevLinks.git
+git clone https://github.com/caiofreitas-lab/DevLinks.git
 cd DevLinks
 ```
 
@@ -96,6 +96,6 @@ Abra o arquivo `index.html` no navegador.
 
 **Caio Felipe Freitas Silva**
 
-[Portfólio](https://caiox.netlify.app) · [LinkedIn](https://www.linkedin.com/in/caiofelipez) · [GitHub](https://github.com/caiofelipe04)
+[Portfólio](https://caiox.netlify.app) · [LinkedIn](https://www.linkedin.com/in/caiofreitas-) · [GitHub](https://github.com/caiofreitas-lab)
 
 Distribuído sob a licença [MIT](LICENSE).
