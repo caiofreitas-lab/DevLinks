@@ -10,7 +10,7 @@
 ![Sem frameworks](https://img.shields.io/badge/sem-frameworks-2DD4BF)
 ![Licença MIT](https://img.shields.io/badge/licen%C3%A7a-MIT-blue)
 
-### [Acessar o projeto](https://caiofreitas-lab.github.io/DevLinks/)
+### [Acessar o projeto](https://devlinks.caiofreitas.com.br)
 
 <img src="docs/demo.gif" alt="Demonstração da troca entre o modo claro e o modo escuro" width="300">
 
@@ -96,6 +96,6 @@ Abra o arquivo `index.html` no navegador.
 
 **Caio Felipe Freitas Silva**
 
-[Portfólio](https://caiox.netlify.app) · [LinkedIn](https://www.linkedin.com/in/caiofreitas-lab) · [GitHub](https://github.com/caiofreitas-lab)
+[Portfólio](https://caiofreitas.com.br) · [LinkedIn](https://www.linkedin.com/in/caiofreitas-lab) · [GitHub](https://github.com/caiofreitas-lab)
 
 Distribuído sob a licença [MIT](LICENSE).
