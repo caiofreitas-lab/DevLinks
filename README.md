@@ -96,6 +96,6 @@ Abra o arquivo `index.html` no navegador.
 
 **Caio Felipe Freitas Silva**
 
-[Portfólio](https://caiox.netlify.app) · [LinkedIn](https://www.linkedin.com/in/caiofreitas-) · [GitHub](https://github.com/caiofreitas-lab)
+[Portfólio](https://caiox.netlify.app) · [LinkedIn](https://www.linkedin.com/in/caiofreitas-lab) · [GitHub](https://github.com/caiofreitas-lab)
 
 Distribuído sob a licença [MIT](LICENSE).
