@@ -1,13 +1,13 @@
-function toggleMode() {
-  const body = document.body;
-  body.classList.toggle("light");
-  
-  const img = document.querySelector("#profile img");
+// Alterna o tema e lembra a escolha do visitante
+const botao = document.querySelector('#switch button');
 
-  if (body.classList.contains("light")) {
-  img.setAttribute("src", "./Imagens/inspectocat.jpg");
-  } else {
-    img.setAttribute("src", "./Imagens/steroidtocat.png");
-  }
+try {
+  if (localStorage.getItem('tema') === 'escuro') document.body.classList.remove('light');
+} catch (erro) { /* sem armazenamento: usa o tema claro */ }
 
-}
+botao.addEventListener('click', () => {
+  const claro = document.body.classList.toggle('light');
+  try {
+    localStorage.setItem('tema', claro ? 'claro' : 'escuro');
+  } catch (erro) { /* segue sem salvar */ }
+});

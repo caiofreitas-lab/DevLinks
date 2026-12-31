@@ -4,8 +4,12 @@
   box-sizing: border-box;
 }
 :root{
+  --luz-1: rgba(37, 99, 235, .42);
+  --luz-2: rgba(20, 184, 166, .30);
+  --luz-3: rgba(99, 70, 229, .34);
+  --ponto: rgba(148, 180, 255, .22);
+  --brilho: rgba(45, 212, 191, .55);
   --text-color: #ffffff;
-  --bg-url: url(./Imagens/bg-mobile.jpg);
   --stroke-color: rgba(255, 255, 255, 0.5);
   --surface-color: rgba(255, 255, 255, 0.1);
   --surface-color-hover: rgba(255, 255, 255, 0.2);
@@ -13,23 +17,53 @@
   --switch-bg-url: url(./Imagens/MoonStars.svg);
 }
 .light{
+  --luz-1: rgba(96, 165, 250, .45);
+  --luz-2: rgba(45, 212, 191, .34);
+  --luz-3: rgba(251, 191, 136, .42);
+  --ponto: rgba(30, 58, 110, .16);
+  --brilho: rgba(37, 99, 235, .35);
   --text-color: #000000;
-  --bg-url: url(./Imagens/bg-mobile-light.jpg);
   --stroke-color: rgba(0, 0, 0, 0.5);
   --surface-color: rgba(0, 0, 0, 0.1);
   --surface-color-hover: rgba(0, 0, 0, 0.2);
   --highlight-color:rgba(0, 0, 0, 0.1);
   --switch-bg-url: url(./Imagens/Sun.svg);
 }
+/* fundo: cor de base + manchas de luz que se movem devagar + pontilhado */
+html{
+  background: #070b17;
+}
+html:has(body.light){
+  background: #f3f6fb;
+}
 body{
-/*
-  background-image: url(./Imagens/bg-mobile.jpg) ;
-  background-repeat: no-repeat;
-  background-position:top center;
-  background-size: cover;
-  */
-  background: var(--bg-url) no-repeat top center/cover;
-  height: 100vh;
+  min-height: 100vh;
+  padding-bottom: 24px;
+}
+body::before, body::after{
+  content: "";
+  position: fixed;
+  z-index: -1;
+  pointer-events: none;
+}
+body::before{
+  inset: -20%;
+  background:
+    radial-gradient(40% 35% at 22% 22%, var(--luz-1), transparent 70%),
+    radial-gradient(38% 40% at 82% 34%, var(--luz-2), transparent 70%),
+    radial-gradient(45% 38% at 45% 85%, var(--luz-3), transparent 70%);
+  animation: aurora 16s ease-in-out infinite alternate;
+}
+body::after{
+  inset: 0;
+  background-image: radial-gradient(var(--ponto) 1px, transparent 1px);
+  background-size: 22px 22px;
+  -webkit-mask-image: radial-gradient(70% 70% at 50% 30%, #000, transparent);
+  mask-image: radial-gradient(70% 70% at 50% 30%, #000, transparent);
+}
+@keyframes aurora{
+  from{ transform: translate(-3%, -2%) scale(1); }
+  to{ transform: translate(3%, 3%) scale(1.08); }
 }
 
 body *{
@@ -40,8 +74,8 @@ body *{
 #container{
   width: 100%;
   max-width: 588px;
-  margin: 56px auto auto auto ;
-  padding: 0 24px;
+  margin: 0 auto;
+  padding: 56px 24px 0;
   /*margin-top: 56px;*/
   /*border: 2px solid red;*/
 }
@@ -52,19 +86,30 @@ body *{
   padding: 24px;
 }
 
-#profile img{
-  border-radius: 999px;
-  width: 112px;
-  box-shadow: 0px 0px 13px rgb(124, 82, 124);
+/* as duas fotos ficam empilhadas e trocam conforme o tema */
+.avatar{
+  position: relative;
+  width: 128px;
+  height: 128px;
+  margin: 0 auto;
 }
-
-#profile p{
-  margin-top: 8px;
-  font-weight: 500;
-  font-size: 16px;
-  line-height: 24px;
-
+.avatar img{
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  border: 2px solid var(--stroke-color);
+  box-shadow: 0 0 18px var(--brilho);
+  transition: opacity .35s;
 }
+.foto-clara, .light .foto-escura{ opacity: 0; }
+.light .foto-clara{ opacity: 1; }
+
+#profile h1{ margin-top: 12px; font-size: 22px; }
+.usuario{ font-weight: 500; font-size: 14px; opacity: .75; }
+.bio{ margin-top: 6px; font-size: 14px; }
+
 /*switch*/
 #switch{
   position: relative;
@@ -116,26 +161,28 @@ ul{
 
 ul li a{
   display: flex;
+  flex-direction: column;
   align-items: center;
-  justify-content: center;
+  gap: 2px;
 
-  padding:  16px 24px;
+  padding: 12px 24px;
+  border-radius: 12px;
 
   background:var(--surface-color);
   border: 1px solid var(--stroke-color);
-  border-radius: 8px;
 
   backdrop-filter: blur(4px);
   -webkit-backdrop-filter: blur(4px);
   text-decoration: none;
   font-weight: 500;
-  transition: background 0.2s;
-
+  transition: background 0.2s, transform 0.2s;
 }
+ul li a small{ font-size: 12px; opacity: .7; }
 
 ul li a:hover{
   background: var(--surface-color-hover);
-  border: 1.5px solid white;
+  border-color: var(--brilho);
+  transform: translateY(-2px);
 }
 
 #sociallinks{
@@ -166,11 +213,9 @@ footer{
 
 @media (min-width: 700px){
   :root{
-    --bg-url: url(./Imagens/bg-desktop.jpg);
     
   }
   .light{
-    --bg-url: url(./Imagens/bg-desktop-light.jpg);
 
   }
 }
@@ -191,4 +236,10 @@ footer{
   left: 0;
  }
  
+}
+@media (prefers-reduced-motion: reduce){
+  *, *::before{ transition: none !important; animation: none !important; }
+}
+@media (prefers-reduced-motion: reduce){
+  .light #switch button{ left: 50%; }
 }
